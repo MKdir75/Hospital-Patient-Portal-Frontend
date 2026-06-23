@@ -68,3 +68,69 @@ This section has moved here: [https://facebook.github.io/create-react-app/docs/d
 ### `npm run build` fails to minify
 
 This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+
+
+----------------------------------------------------------------------------------------------------------------------------------
+
+# 🏥 Hospital Patient Portal Frontend
+
+This is the **React + TailwindCSS** frontend for the Hospital Patient Portal project.  
+It connects with the Laravel backend (`hospital-patient-portal-backend`) via REST APIs secured with JWT authentication.
+
+---
+
+## 🚀 Features
+- User registration & login with JWT
+- Role-based routing (admin, doctor, patient, nurse, receptionist, pharmacist, accountant)
+- Protected routes using React Router
+- Patient management (admin only)
+- Appointment booking (doctor role)
+- Prescription management (patient role)
+- Billing management (accountant role)
+
+---
+
+## ⚙️ Installation
+
+```bash
+# Clone the repository
+git clone https://github.com/MKdir75/Hospital-Patient-Portal-Frontend.git
+cd Hospital-Patient-Portal-Frontend
+
+# Install dependencies
+npm install
+
+# Start development server
+npm start
+
+🔑 Environment Variables
+Create a .env file in the project root:
+
+REACT_APP_API_URL=http://127.0.0.1:8000/api
+
+📡 API Integration
+The frontend communicates with the backend using Axios (services/api.js):
+
+Register → POST /api/auth/register
+
+Login → POST /api/auth/login
+
+Patients → GET /api/patients (admin role)
+
+Appointments → GET /api/appointments / POST /api/appointments (doctor role)
+
+Prescriptions → POST /api/prescriptions (patient role)
+
+Billings → POST /api/billings (accountant role)
+
+🔒 Role-based Routing
+ProtectedRoute.jsx ensures only authorized roles can access specific pages:
+
+/patients → Admin
+
+/appointments → Doctor
+
+/prescriptions → Patient
+
+/billings → Accountant
+
