@@ -15,7 +15,7 @@ const Login = () => {
       const res = await api.post('/auth/login', { email, password });
       login(res.data.token);
       alert("Login successful ✅");
-      navigate('/');   // 🔑 Login success হলে Home page এ যাবে
+      navigate('/');   
     } catch (err) {
       alert("Login failed ❌ Please check your credentials.");
       console.error(err);

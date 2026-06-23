@@ -16,7 +16,7 @@ const Register = () => {
     try {
       await api.post('/auth/register', form);
       alert("Registration successful ✅");
-      navigate('/login');   // Register success হলে Login page এ যাবে
+      navigate('/login');  
     } catch (err) {
       alert("Registration failed ❌");
       console.error(err);
